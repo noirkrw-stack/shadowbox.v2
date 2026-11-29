@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>SHADOW BOX // PRO</title>
+<title>SHADOW BOX // EXOSKELETON PRO</title>
 <style>
   :root {
-    --bg: #07090e;
-    --surface: rgba(14, 18, 28, 0.78);
-    --surface-solid: #0f131f;
-    --border: rgba(255, 255, 255, 0.12);
+    --bg: #05070c;
+    --surface: rgba(12, 16, 26, 0.78);
+    --border: rgba(255, 255, 255, 0.14);
     --fg: #f8fafc;
     --muted: #94a3b8;
     --green: #10b981;
-    --green-glow: rgba(16, 185, 129, 0.45);
+    --green-glow: rgba(16, 185, 129, 0.5);
     --red: #f43f5e;
-    --red-glow: rgba(244, 63, 94, 0.45);
+    --red-glow: rgba(244, 63, 94, 0.5);
     --blue: #3b82f6;
+    --cyan: #06b6d4;
     --yellow: #eab308;
     --purple: #a855f7;
     --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -31,7 +31,7 @@
   html, body {
     height: 100%;
     margin: 0;
-    background: #030407;
+    background: #020306;
     color: var(--fg);
     font-family: var(--font);
     overflow: hidden;
@@ -45,7 +45,7 @@
     margin: 0 auto;
     background: #000;
     overflow: hidden;
-    box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.95);
   }
 
   video {
@@ -55,7 +55,7 @@
     height: 100%;
     object-fit: cover;
     transform: scaleX(-1);
-    filter: contrast(1.08) brightness(0.85);
+    filter: contrast(1.08) brightness(0.84);
   }
 
   #ov {
@@ -90,7 +90,7 @@
     border-radius: 20px;
     padding: 12px 16px;
     pointer-events: none;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
   }
 
   .hud-top {
@@ -153,7 +153,7 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--yellow);
-    text-shadow: 0 0 12px rgba(234, 179, 8, 0.5);
+    text-shadow: 0 0 12px rgba(234, 179, 8, 0.55);
     transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   #combo.pop { transform: scale(1.25); }
@@ -183,7 +183,7 @@
     aspect-ratio: 1;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    border: 4px solid rgba(255, 255, 255, 0.9);
+    border: 4px solid rgba(255, 255, 255, 0.92);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -194,8 +194,9 @@
     letter-spacing: 0.04em;
     cursor: pointer;
     z-index: 3;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), inset 0 0 22px rgba(255, 255, 255, 0.28);
     transition: transform 0.08s ease-out, opacity 0.1s;
+    touch-action: manipulation;
   }
 
   #circle::after {
@@ -230,7 +231,7 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     margin-top: 4px;
-    opacity: 0.9;
+    opacity: 0.92;
     text-align: center;
     padding: 0 8px;
   }
@@ -268,7 +269,7 @@
 
   #tk-badge {
     align-self: flex-start;
-    background: rgba(10, 14, 22, 0.75);
+    background: rgba(10, 14, 22, 0.78);
     backdrop-filter: blur(8px);
     border: 1px solid var(--border);
     padding: 5px 12px;
@@ -309,7 +310,7 @@
   #sens input[type="range"] {
     flex: 1;
     accent-color: var(--green);
-    height: 5px;
+    height: 6px;
     cursor: pointer;
   }
 
@@ -317,7 +318,7 @@
   .ov2 {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at top, rgba(20, 27, 45, 0.92), rgba(7, 9, 14, 0.96));
+    background: radial-gradient(circle at top, rgba(16, 24, 42, 0.94), rgba(5, 7, 12, 0.97));
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     display: flex;
@@ -327,8 +328,9 @@
     text-align: center;
     padding: 24px;
     gap: 16px;
-    z-index: 10;
+    z-index: 20;
     overflow-y: auto;
+    pointer-events: auto;
   }
 
   .title-badge {
@@ -336,9 +338,9 @@
     font-weight: 800;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--green);
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: var(--cyan);
+    background: rgba(6, 182, 212, 0.12);
+    border: 1px solid rgba(6, 182, 212, 0.35);
     padding: 5px 12px;
     border-radius: 99px;
   }
@@ -375,29 +377,31 @@
     border: 0;
     border-radius: 14px;
     cursor: pointer;
+    touch-action: manipulation;
+    pointer-events: auto;
     transition: transform 0.1s, background 0.15s, box-shadow 0.15s;
   }
-  button:active { transform: scale(0.96); }
+  button:active { transform: scale(0.95); }
 
   .chip {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.06);
     color: var(--muted);
     border: 1px solid var(--border);
-    padding: 10px 6px;
+    padding: 11px 6px;
     font-size: 13px;
   }
   .chip.on {
     background: var(--fg);
-    color: #07090e;
+    color: #05070c;
     border-color: var(--fg);
-    box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 16px rgba(255, 255, 255, 0.25);
   }
 
   #opp-card {
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 10px 18px;
+    padding: 11px 18px;
     width: 100%;
     max-width: 360px;
     font-size: 13px;
@@ -425,13 +429,13 @@
   }
 
   .alt {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.07);
     color: var(--fg);
     border: 1px solid var(--border);
-    padding: 13px 16px;
+    padding: 14px 16px;
     font-size: 14px;
   }
-  .alt:hover { background: rgba(255, 255, 255, 0.12); }
+  .alt:hover { background: rgba(255, 255, 255, 0.14); }
 
   #fl {
     display: flex;
@@ -453,6 +457,262 @@
   }
   .fb small {
     font-weight: 500;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .hide { display: none !important; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="v" playsinline muted></video>
+  <canvas id="ov"></canvas>
+  <div id="tint"></div>
+
+  <div id="hud">
+    <div class="hud-top">
+      <div class="fighter">
+        <span class="fighter-name" id="n1">KAMU</span>
+        <span class="fighter-elo" id="e1">5.510 ELO</span>
+      </div>
+      <div id="time-box"><span id="time">0:45</span></div>
+      <div class="fighter right">
+        <span class="fighter-name" id="n2">ROOKIE</span>
+        <span class="fighter-elo" id="e2">3.200 ELO</span>
+      </div>
+    </div>
+    <div class="scores">
+      <div class="sc" id="you">0</div>
+      <div id="combo"></div>
+      <div class="sc" id="bot">0</div>
+    </div>
+    <div id="barw"><div id="bar"></div></div>
+  </div>
+
+  <div id="circle" class="hide">
+    <span id="ptxt"></span>
+    <small id="phint"></small>
+  </div>
+
+  <div id="bottom-bar">
+    <div id="tk-badge"><span id="tk-dot"></span><span id="tk">Menunggu kamera...</span></div>
+    <div id="sens">
+      <span id="sn">Sensitivitas</span>
+      <input id="sl" type="range" min="0.5" max="2" step="0.1" value="1.1">
+      <span id="sv">1.1x</span>
+    </div>
+  </div>
+
+  <!-- MAIN MENU -->
+  <div class="ov2" id="menu">
+    <div class="title-badge">EXOSKELETON MOTION ENGINE</div>
+    <h1>SHADOW BOX</h1>
+    <p>Berdiri ±1.5–2 meter dari kamera. Pastikan kepala hingga pinggang terlihat jelas.</p>
+    <div class="chips" id="chips">
+      <button type="button" class="chip on" data-m="easy">Easy</button>
+      <button type="button" class="chip" data-m="medium">Medium</button>
+      <button type="button" class="chip" data-m="hard">Hard</button>
+      <button type="button" class="chip" data-m="extreme">Extreme</button>
+    </div>
+    <div id="opp-card"><span id="opp"></span></div>
+    <button type="button" class="btn-primary" id="b1">MULAI FIGHT</button>
+    <div class="two">
+      <button type="button" class="alt" id="b2">Special Boss</button>
+      <button type="button" class="alt" id="b3">Training Drill</button>
+    </div>
+  </div>
+
+  <!-- SPECIAL BOSS MENU -->
+  <div class="ov2 hide" id="sp">
+    <div class="title-badge">LEGENDARY FIGHTERS</div>
+    <h1>SPECIAL</h1>
+    <p>Pilih petarung. Setiap lawan memiliki pola serangan dan kecepatan unik.</p>
+    <div id="fl"></div>
+    <button type="button" class="alt" style="width:100%;max-width:360px" id="bk">Kembali</button>
+  </div>
+
+  <!-- GAME OVER -->
+  <div class="ov2 hide" id="end">
+    <div class="title-badge">HASIL PERTANDINGAN</div>
+    <h1 id="res"></h1>
+    <p id="fin"></p>
+    <button type="button" class="btn-primary" id="again">MAIN LAGI</button>
+    <button type="button" class="alt" style="width:100%;max-width:360px" id="tomenu">Kembali ke Menu</button>
+  </div>
+</div>
+
+<!-- WEB WORKER FOR NON-BLOCKING POSE TRACKING -->
+<script type="text/plain" id="wk">
+var B="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14",pl=null;
+self.exports={};self.module={exports:self.exports};
+function post(o){self.postMessage(o)}
+function em(e){return String(e&&e.message||e).slice(0,60)}
+self.onmessage=function(e){
+  var d=e.data;
+  if(d.type==="init"){
+    try{
+      importScripts(B+"/vision_bundle.cjs");
+      var X=(self.module.exports&&self.module.exports.PoseLandmarker)?self.module.exports:self.exports;
+      X.FilesetResolver.forVisionTasks(B+"/wasm").then(function(f){
+        var mk=function(dl){return X.PoseLandmarker.createFromOptions(f,{
+          baseOptions:{
+            modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+            delegate:dl
+          },
+          runningMode:"VIDEO",
+          numPoses:1,
+          minPoseDetectionConfidence:0.35,
+          minPosePresenceConfidence:0.35,
+          minTrackingConfidence:0.35
+        })};
+        return mk("GPU").catch(function(){return mk("CPU")});
+      }).then(function(p){pl=p;post({type:"ready"})}).catch(function(err){post({type:"err",msg:em(err)})});
+    }catch(err){post({type:"err",msg:em(err)})}
+  }else if(d.type==="frame"){
+    var out={type:"res",ct:d.ct,L:null,W:null};
+    try{
+      var r=pl.detectForVideo(d.bm,d.ts);
+      out.L=(r.landmarks&&r.landmarks[0])||null;
+      out.W=(r.worldLandmarks&&r.worldLandmarks[0])||null;
+    }catch(err){out.err=em(err)}
+    try{d.bm.close()}catch(err){}
+    post(out);
+  }
+};
+</script>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},W=64,H=48,cv=document.createElement("canvas");
+  cv.width=W;cv.height=H;
+  var cx=cv.getContext("2d",{willReadFrequently:true}),v=$("v"),ov=$("ov"),oc=ov.getContext("2d");
+
+  var MV={
+    JAB:{c:"#10b981",h:"Pukul lurus tangan kiri"},
+    CROSS:{c:"#3b82f6",h:"Pukul lurus tangan kanan"},
+    HOOK:{c:"#eab308",h:"Ayun tangan menyamping"},
+    DODGE:{c:"#f43f5e",h:"Menunduk ke bawah"},
+    SLIP:{c:"#a855f7",h:"Geser kepala ikuti panah"}
+  };
+
+  var ALL=["JAB","CROSS","HOOK","DODGE"];
+  var MODES={
+    easy:{n:"ROOKIE",m:ALL,w:1900,g:320,e:3200},
+    medium:{n:"FIGHTER",m:ALL,w:1400,g:230,e:5500},
+    hard:{n:"CHAMP",m:ALL,w:1050,g:160,e:7200},
+    extreme:{n:"BEAST",m:ALL,w:780,g:100,e:9000}
+  };
+
+  var FT={
+    pac:{n:"PACQUIAO",s:"Kombinasi cepat, dominan jab & hook",wt:{JAB:3,HOOK:3,CROSS:1,DODGE:1},e:8400},
+    tys:{n:"TYSON",s:"Hook eksplosif dan agresif menghindar",wt:{HOOK:4,DODGE:3,JAB:1,CROSS:1},e:8700},
+    ali:{n:"ALI",s:"Jab beruntun dan refleks dodge tinggi",wt:{JAB:4,DODGE:3,CROSS:1,HOOK:1},e:8800},
+    may:{n:"MAYWEATHER",s:"Pertahanan rapat, dodge & counter cross",wt:{DODGE:4,CROSS:3,JAB:1,HOOK:1},e:9100}
+  };
+
+  var S={cam:false,tap:false,sub:"fight",mode:"easy",ft:null,run:false,you:0,bot:0,combo:0,pads:0,cur:"JAB",t0:0,done:true,next:0,end:0,c:null,pd:null};
+  var mk=new Uint8Array(W*H),hist=[],last=0,tr={h:{x:.5,y:.3},L:{x:.32,y:.65},R:{x:.68,y:.65}},en={h:0,l:0,r:0};
+
+  $("sl").addEventListener("input",function(){$("sv").textContent=parseFloat(this.value).toFixed(1)+"x"});
+
+  function cfg(){
+    if(S.ft){var f=FT[S.ft];return{n:f.n,m:ALL,w:MODES.extreme.w,g:MODES.extreme.g,e:f.e,wt:f.wt}}
+    var m=MODES[S.mode];return{n:m.n,m:m.m,w:m.w,g:m.g,e:m.e,wt:null}
+  }
+  function pick(c){
+    var p=[];c.m.forEach(function(m){var n=c.wt?c.wt[m]:1;while(n--)p.push(m)});
+    return p[Math.random()*p.length|0];
+  }
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+  function oppTxt(){
+    var c=cfg();
+    $("opp").textContent="Lawan: "+c.n+" ("+fmt(c.e)+" ELO)"+(S.ft?" • Special":"");
+  }
+  function ui(){
+    $("you").textContent=S.you;
+    var cb=$("combo");
+    if(S.combo>1){
+      cb.textContent="🔥 "+S.combo+"x COMBO";
+      cb.classList.remove("pop");void cb.offsetWidth;cb.classList.add("pop");
+    }else{
+      cb.textContent="";
+    }
+    if(S.sub==="drill"){
+      $("bot").textContent=S.pads;
+      $("bar").style.width=(S.pads?S.you/S.pads*100:0)+"%";
+    }else{
+      $("bot").textContent=S.bot;
+      var t=S.you+S.bot;
+      $("bar").style.width=(t?S.you/t*100:50)+"%";
+    }
+  }
+  function flash(c){
+    var t=$("tint");
+    t.style.background=c;
+    t.style.opacity="1";
+    setTimeout(function(){t.style.opacity="0"},140);
+  }
+  function hit(){
+    S.done=true;S.you++;S.combo++;
+    S.next=performance.now()+(S.sub==="fight"?S.c.g:240);
+    ui();
+    flash("radial-gradient(circle, rgba(16,185,129,0.32) 0%, transparent 75%)");
+    var c=$("circle");c.classList.add("hit");
+    setTimeout(function(){c.classList.remove("hit")},110);
+    if(S.sub==="drill")c.classList.add("hide");
+    try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
+  }
+  function miss(){
+    S.done=true;S.bot++;S.combo=0;
+    S.next=performance.now()+S.c.g;
+    ui();
+    flash("radial-gradient(circle, rgba(244,63,94,0.38) 0%, transparent 75%)");
+  }
+
+  function prompt(){
+    S.cur=pick(S.c);S.t0=performance.now();S.done=false;
+    var e=$("circle"),c=S.cur,x,y,r=Math.random(),k=Math.random();
+    e.className="";
+    if(c==="JAB"){x=.5;y=(k<.5?.32:.46)+(r-.5)*.05;e.className="pad"}
+    else if(c==="CROSS"){x=.5;y=(k<.5?.32:.46)+(r-.5)*.05;e.className="pad"}
+    else if(c==="HOOK"){x=r<.5?.2:.8;y=(k<.5?.32:.46)+(r-.5)*.05;e.className="pad"}
+    else if(c==="DODGE"){x=.5;y=.3;e.className="mid"}
+    else{S.dir=r<.5?-1:1;x=.5+(r-.5)*.3;y=.3+k*.1;e.className="arr "+(S.dir>0?"ar":"al")}
+
+    if(S.pl&&pp){
+      var b=pp[0],sw=Math.max(.12,Math.abs(pp[11].x-pp[12].x)),
+          cx0=b.x*.6+(pp[11].x+pp[12].x)/2*.4,
+          by=(pp[11].y+pp[12].y)/2+Math.min(.14,sw*.35),
+          hy=b.y-.02,zy=Math.random()<.5?hy:by,sd=r<.5?-1:1;
+      if(c==="HOOK"){x=cx0+sd*Math.max(.2,sw*1.25);y=zy}
+      else if(c==="DODGE"){x=b.x;y=hy}
+      else{x=cx0;y=zy}
+      x=Math.max(.14,Math.min(.86,x));y=Math.max(.22,Math.min(.74,y));
+    }
+    S.h0=S.pl&&kf.length?{x:kf[kf.length-1].o[0].x,y:kf[kf.length-1].o[0].y}:{x:tr.h.x,y:tr.h.y};
+    S.pd={x:x,y:y};
+    e.style.left=x*100+"%";e.style.top=y*100+"%";
+    e.style.background=MV[c].c;e.style.color=c==="HOOK"?"#1a1500":"#fff";
+    $("ptxt").textContent=c;
+    $("phint").textContent=c==="DODGE"?"Menunduk":c==="JAB"?"Kiri lurus":c==="CROSS"?"Kanan lurus":"Ayun samping";
+  }
+
+  function pad(){
+    var left=Math.random()<.5,e=$("circle");
+    S.pd={x:left?.26:.74,y:.4+Math.random()*.22,t:performance.now()};
+    S.done=false;S.pads++;
+    e.className="pad";e.style.left=S.pd.x*100+"%";e.style.top=S.pd.y*100+"%";
+    e.style.background=MV[left?"JAB":"CROSS"].c;e.style.color="#fff";
+    $("ptxt").textContent=left?"JAB":"CROSS";$("phint").textContent="";
+    ui();
+  }
+
+  function padHit(p){
+    if(S.pl){
+      if(!pp)return false;
+      var s1=ov.clientWidth,s2=ov.clientHeight,R1=$("circle").offsetWidth/2*1.15*parseFloat($("sl").value);
+      return[15,16].some(function(i){v    font-weight: 500;
     font-size: 12px;
     color: var(--muted);
   }

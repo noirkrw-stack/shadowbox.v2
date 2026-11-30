@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>SHADOW BOX // EXOSKELETON LITE</title>
+<title>SHADOW BOX // EXOSKELETON</title>
 <style>
   :root {
-    --surface: rgba(10, 15, 26, 0.78);
-    --border: rgba(255, 255, 255, 0.14);
+    --surface: rgba(10, 15, 26, 0.82);
+    --border: rgba(255, 255, 255, 0.15);
     --fg: #f8fafc;
     --muted: #94a3b8;
     --green: #10b981;
@@ -39,7 +39,7 @@
     width: 100%;
     max-width: 540px;
     margin: 0 auto;
-    background: #000;
+    background: #050811;
     overflow: hidden;
   }
 
@@ -51,6 +51,7 @@
     object-fit: cover;
     transform: scaleX(-1);
     filter: contrast(1.06) brightness(0.85);
+    z-index: 1;
   }
 
   #ov {
@@ -76,10 +77,8 @@
     top: max(12px, env(safe-area-inset-top));
     left: 12px;
     right: 12px;
-    z-index: 4;
+    z-index: 5;
     background: var(--surface);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     border: 1px solid var(--border);
     border-radius: 18px;
     padding: 11px 15px;
@@ -164,14 +163,15 @@
     font-size: clamp(24px, 7.5vw, 36px);
     letter-spacing: 0.04em;
     cursor: pointer;
-    z-index: 10;
+    z-index: 15;
+    pointer-events: auto;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
     transition: transform 0.07s ease-out;
     touch-action: manipulation;
   }
 
-  #circle.pad { width: min(36vw, 150px); font-size: clamp(18px, 5vw, 25px); }
-  #circle.mid { width: min(44vw, 185px); font-size: clamp(22px, 6.5vw, 30px); }
+  #circle.pad { width: min(38vw, 156px); font-size: clamp(18px, 5vw, 25px); }
+  #circle.mid { width: min(46vw, 190px); font-size: clamp(22px, 6.5vw, 30px); }
   #circle small {
     font-size: 11px;
     font-weight: 700;
@@ -182,25 +182,12 @@
   }
   #circle.hit { transform: translate(-50%, -50%) scale(1.18); filter: brightness(1.25); }
 
-  #circle.arr {
-    border-radius: 16px;
-    border: 0;
-    width: min(54vw, 230px);
-    aspect-ratio: auto;
-    height: min(21vw, 84px);
-    font-size: clamp(20px, 6vw, 30px);
-    box-shadow: inset 0 0 0 4px #fff;
-  }
-  #circle.ar { clip-path: polygon(0 0, 82% 0, 100% 50%, 82% 100%, 0 100%); padding-right: 12%; }
-  #circle.al { clip-path: polygon(18% 0, 100% 0, 100% 100%, 18% 100%, 0 50%); padding-left: 12%; }
-  #circle.arr small { display: none; }
-
   #bottom-bar {
     position: absolute;
     bottom: max(12px, env(safe-area-inset-bottom));
     left: 12px;
     right: 12px;
-    z-index: 4;
+    z-index: 6;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -209,7 +196,7 @@
 
   #tk-badge {
     align-self: flex-start;
-    background: rgba(10, 14, 22, 0.78);
+    background: rgba(10, 14, 22, 0.85);
     border: 1px solid var(--border);
     padding: 5px 12px;
     border-radius: 99px;
@@ -225,7 +212,6 @@
 
   #sens {
     background: var(--surface);
-    backdrop-filter: blur(8px);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 8px 14px;
@@ -250,7 +236,7 @@
     text-align: center;
     padding: 24px;
     gap: 15px;
-    z-index: 20;
+    z-index: 30;
     overflow-y: auto;
   }
 
@@ -277,6 +263,7 @@
     border: 0;
     border-radius: 14px;
     cursor: pointer;
+    pointer-events: auto;
     touch-action: manipulation;
     transition: transform 0.08s, background 0.12s;
   }
@@ -347,7 +334,7 @@
   </div>
 
   <div id="bottom-bar">
-    <div id="tk-badge"><span id="tk-dot"></span><span id="tk">Menunggu kamera...</span></div>
+    <div id="tk-badge"><span id="tk-dot"></span><span id="tk">Mode Ketuk Siap</span></div>
     <div id="sens">
       <span id="sn">Sensitivitas</span>
       <input id="sl" type="range" min="0.5" max="2" step="0.1" value="1.1">
@@ -356,9 +343,9 @@
   </div>
 
   <div class="ov2" id="menu">
-    <div class="title-badge">EXOSKELETON SMOOTH LITE</div>
+    <div class="title-badge">EXOSKELETON SMOOTH</div>
     <h1>SHADOW BOX</h1>
-    <p>Ketuk lingkaran kapan saja atau mainkan dengan gerakan kamera.</p>
+    <p>Ketuk lingkaran kapan saja untuk memukul atau menghindar.</p>
     <div class="chips" id="chips">
       <button type="button" class="chip on" data-m="easy">Easy</button>
       <button type="button" class="chip" data-m="medium">Medium</button>
@@ -370,6 +357,332 @@
     <div class="two">
       <button type="button" class="alt" id="b2">Special Boss</button>
       <button type="button" class="alt" id="b3">Training Drill</button>
+    </div>
+  </div>
+
+  <div class="ov2 hide" id="sp">
+    <div class="title-badge">LEGENDARY FIGHTERS</div>
+    <h1>SPECIAL</h1>
+    <p>Pilih petarung dengan pola serangan berbeda.</p>
+    <div id="fl"></div>
+    <button type="button" class="alt" style="width:100%;max-width:360px" id="bk">Kembali</button>
+  </div>
+
+  <div class="ov2 hide" id="end">
+    <div class="title-badge">HASIL PERTANDINGAN</div>
+    <h1 id="res"></h1>
+    <p id="fin"></p>
+    <button type="button" class="btn-primary" id="again">MAIN LAGI</button>
+    <button type="button" class="alt" style="width:100%;max-width:360px" id="tomenu">Kembali ke Menu</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+
+  var W = 64, H = 48;
+  var cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  var cx = cv.getContext("2d", { willReadFrequently: true });
+  var v = $("v"), ov = $("ov"), oc = ov.getContext("2d");
+
+  var MV = {
+    JAB:   { c: "#10b981", h: "Ketuk" },
+    CROSS: { c: "#3b82f6", h: "Ketuk" },
+    HOOK:  { c: "#eab308", h: "Ketuk" },
+    DODGE: { c: "#f43f5e", h: "Ketuk" }
+  };
+
+  var ALL = ["JAB", "CROSS", "HOOK", "DODGE"];
+  var MODES = {
+    easy:    { n: "ROOKIE",  m: ALL, w: 1900, g: 300, e: 3200 },
+    medium:  { n: "FIGHTER", m: ALL, w: 1400, g: 220, e: 5500 },
+    hard:    { n: "CHAMP",   m: ALL, w: 1050, g: 160, e: 7200 },
+    extreme: { n: "BEAST",   m: ALL, w: 780,  g: 100, e: 9000 }
+  };
+
+  var FT = {
+    pac: { n: "PACQUIAO",   s: "Kombinasi cepat, dominan jab & hook", wt: { JAB:3, HOOK:3, CROSS:1, DODGE:1 }, e: 8400 },
+    tys: { n: "TYSON",      s: "Hook eksplosif dan agresif menghindar", wt: { HOOK:4, DODGE:3, JAB:1, CROSS:1 }, e: 8700 },
+    ali: { n: "ALI",        s: "Jab beruntun dan refleks dodge tinggi", wt: { JAB:4, DODGE:3, CROSS:1, HOOK:1 }, e: 8800 },
+    may: { n: "MAYWEATHER", s: "Pertahanan rapat, dodge & counter cross", wt: { DODGE:4, CROSS:3, JAB:1, HOOK:1 }, e: 9100 }
+  };
+
+  var S = {
+    cam: false,
+    sub: "fight",
+    mode: "easy",
+    ft: null,
+    run: false,
+    you: 0,
+    bot: 0,
+    combo: 0,
+    pads: 0,
+    cur: "JAB",
+    t0: 0,
+    done: true,
+    next: 0,
+    end: 0,
+    c: null,
+    pd: null
+  };
+
+  var mk = new Uint8Array(W * H), last = 0, pg = null;
+  var tr = { h: { x: .5, y: .32 }, L: { x: .34, y: .62 }, R: { x: .66, y: .62 } };
+  var dsp = { h: { x: .5, y: .32 }, L: { x: .34, y: .62 }, R: { x: .66, y: .62 } };
+  var trailL = [], trailR = [];
+
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+
+  function cfg(){
+    if(S.ft){
+      var f = FT[S.ft];
+      return { n: f.n, m: ALL, w: MODES.extreme.w, g: MODES.extreme.g, e: f.e, wt: f.wt };
+    }
+    var m = MODES[S.mode];
+    return { n: m.n, m: m.m, w: m.w, g: m.g, e: m.e, wt: null };
+  }
+
+  function oppTxt(){
+    var c = cfg();
+    $("opp").textContent = "Lawan: " + c.n + " (" + fmt(c.e) + " ELO)" + (S.ft ? " • Special" : "");
+  }
+
+  function pick(c){
+    var p = [];
+    c.m.forEach(function(m){
+      var n = c.wt ? (c.wt[m] || 1) : 1;
+      while(n--) p.push(m);
+    });
+    return p[(Math.random() * p.length) | 0];
+  }
+
+  function ui(){
+    $("you").textContent = S.you;
+    var cb = $("combo");
+    if(S.combo > 1){
+      cb.textContent = "🔥 " + S.combo + "x COMBO";
+      cb.classList.remove("pop");
+      void cb.offsetWidth;
+      cb.classList.add("pop");
+    }else{
+      cb.textContent = "";
+    }
+    if(S.sub === "drill"){
+      $("bot").textContent = S.pads;
+      $("bar").style.width = (S.pads ? (S.you / S.pads) * 100 : 0) + "%";
+    }else{
+      $("bot").textContent = S.bot;
+      var t = S.you + S.bot;
+      $("bar").style.width = (t ? (S.you / t) * 100 : 50) + "%";
+    }
+  }
+
+  function flash(bg){
+    var t = $("tint");
+    t.style.background = bg;
+    t.style.opacity = "1";
+    setTimeout(function(){ t.style.opacity = "0"; }, 120);
+  }
+
+  function hit(){
+    if(!S.run || S.done) return;
+    S.done = true;
+    S.you++;
+    S.combo++;
+    S.next = performance.now() + (S.sub === "fight" ? S.c.g : 200);
+    ui();
+    flash("radial-gradient(circle, rgba(16,185,129,0.28) 0%, transparent 72%)");
+    var c = $("circle");
+    c.classList.add("hit");
+    setTimeout(function(){ c.classList.remove("hit"); }, 90);
+    if(S.sub === "drill") c.classList.add("hide");
+  }
+
+  function miss(){
+    S.done = true;
+    S.bot++;
+    S.combo = 0;
+    S.next = performance.now() + S.c.g;
+    ui();
+    flash("radial-gradient(circle, rgba(244,63,94,0.35) 0%, transparent 72%)");
+  }
+
+  function prompt(){
+    S.cur = pick(S.c);
+    S.t0 = performance.now();
+    S.done = false;
+    var e = $("circle"), c = S.cur;
+    var x = .5, y = .44, r = Math.random();
+    e.className = "";
+    if(c === "JAB" || c === "CROSS"){ x = .5; y = .36 + Math.random() * .16; e.className = "pad"; }
+    else if(c === "HOOK"){ x = r < .5 ? .24 : .76; y = .38 + Math.random() * .14; e.className = "pad"; }
+    else { x = .5; y = .33; e.className = "mid"; }
+
+    S.pd = { x: x, y: y };
+    e.style.left = (x * 100) + "%";
+    e.style.top = (y * 100) + "%";
+    e.style.background = MV[c].c;
+    e.style.color = c === "HOOK" ? "#1a1500" : "#fff";
+    $("ptxt").textContent = c;
+    $("phint").textContent = MV[c].h;
+    e.classList.remove("hide");
+  }
+
+  function pad(){
+    var left = Math.random() < .5;
+    var e = $("circle");
+    S.pd = { x: left ? .26 : .74, y: .4 + Math.random() * .2, t: performance.now() };
+    S.done = false;
+    S.pads++;
+    e.className = "pad";
+    e.style.left = (S.pd.x * 100) + "%";
+    e.style.top = (S.pd.y * 100) + "%";
+    e.style.background = MV[left ? "JAB" : "CROSS"].c;
+    e.style.color = "#fff";
+    $("ptxt").textContent = left ? "JAB" : "CROSS";
+    $("phint").textContent = "Ketuk";
+    e.classList.remove("hide");
+    ui();
+  }
+
+  function scan(now){
+    if(!S.cam || v.readyState < 2 || now - last < 33) return;
+    last = now;
+    cx.drawImage(v, 0, 0, W, H);
+    var d = cx.getImageData(0, 0, W, H).data;
+    var g = new Float32Array(W * H);
+    for(var i = 0; i < W * H; i++) g[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11;
+
+    var lx = 0, ly = 0, lw = 0, rx = 0, ry = 0, rw = 0, hx = 0, hy = 0, hw = 0;
+    if(pg){
+      for(var y = 1; y < H - 1; y++){
+        for(var x = 1; x < W - 1; x++){
+          var idx = y * W + x;
+          var diff = Math.abs(g[idx] - pg[idx]);
+          if(diff > 14){
+            var mx = 1 - ((x + .5) / W);
+            var my = (y + .5) / H;
+            if(my < .45 && mx > .25 && mx < .75){ hx += mx * diff; hy += my * diff; hw += diff; }
+            if(mx < .5){ lx += mx * diff; ly += my * diff; lw += diff; }
+            else { rx += mx * diff; ry += my * diff; rw += diff; }
+          }
+        }
+      }
+    }
+    pg = g;
+    if(hw > 120) tr.h = { x: hx / hw, y: hy / hw };
+    if(lw > 120) tr.L = { x: lx / lw, y: ly / lw };
+    if(rw > 120) tr.R = { x: rx / rw, y: ry / rw };
+  }
+
+  function drawArmorSegment(x1, y1, x2, y2, color, thick){
+    var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if(len < 3) return;
+    var ang = Math.atan2(dy, dx);
+    oc.save();
+    oc.translate(x1, y1);
+    oc.rotate(ang);
+    oc.fillStyle = "rgba(15, 23, 42, 0.88)";
+    oc.strokeStyle = color;
+    oc.lineWidth = 2;
+    oc.beginPath();
+    if(oc.roundRect) oc.roundRect(2, -thick, Math.max(4, len - 4), thick * 2, thick * .75);
+    else oc.rect(2, -thick, Math.max(4, len - 4), thick * 2);
+    oc.fill();
+    oc.stroke();
+    oc.restore();
+  }
+
+  function drawJoint(x, y, r, color){
+    oc.save();
+    oc.fillStyle = "#0b1220";
+    oc.strokeStyle = color;
+    oc.lineWidth = 2.5;
+    oc.beginPath(); oc.arc(x, y, r, 0, Math.PI * 2); oc.fill(); oc.stroke();
+    oc.fillStyle = "#fff";
+    oc.beginPath(); oc.arc(x, y, Math.max(2, r * .35), 0, Math.PI * 2); oc.fill();
+    oc.restore();
+  }
+
+  function drawTrail(arr, w, h, rgb){
+    if(arr.length < 2) return;
+    oc.lineCap = "round";
+    for(var i = 1; i < arr.length; i++){
+      var p = i / arr.length;
+      oc.strokeStyle = "rgba(" + rgb + "," + (p * .45) + ")";
+      oc.lineWidth = 3 + p * 8;
+      oc.beginPath();
+      oc.moveTo(arr[i - 1].x * w, arr[i - 1].y * h);
+      oc.lineTo(arr[i].x * w, arr[i].y * h);
+      oc.stroke();
+    }
+  }
+
+  function draw(){
+    var w = ov.clientWidth, h = ov.clientHeight;
+    if(ov.width !== w) ov.width = w;
+    if(ov.height !== h) ov.height = h;
+    oc.clearRect(0, 0, w, h);
+    if(!S.cam) return;
+
+    drawTrail(trailL, w, h, "16,185,129");
+    drawTrail(trailR, w, h, "59,130,246");
+
+    var hd = [dsp.h.x * w, dsp.h.y * h];
+    var wl = [dsp.L.x * w, dsp.L.y * h];
+    var wr = [dsp.R.x * w, dsp.R.y * h];
+    var sl = [hd[0] - .17 * w, hd[1] + .15 * h];
+    var sr = [hd[0] + .17 * w, hd[1] + .15 * h];
+    var el = [(sl[0] + wl[0]) / 2 - .03 * w, (sl[1] + wl[1]) / 2 + .07 * h];
+    var er = [(sr[0] + wr[0]) / 2 + .03 * w, (sr[1] + wr[1]) / 2 + .07 * h];
+
+    drawArmorSegment(sl[0], sl[1], sr[0], sr[1], "#06b6d4", 7);
+    drawArmorSegment(sl[0], sl[1], el[0], el[1], "#10b981", 6.5);
+    drawArmorSegment(el[0], el[1], wl[0], wl[1], "#34d399", 7.5);
+    drawArmorSegment(sr[0], sr[1], er[0], er[1], "#3b82f6", 6.5);
+    drawArmorSegment(er[0], er[1], wr[0], wr[1], "#60a5fa", 7.5);
+
+    [sl, sr, el, er].forEach(function(p){ drawJoint(p[0], p[1], 6.5, "#06b6d4"); });
+    oc.strokeStyle = "#06b6d4";
+    oc.lineWidth = 2.5;
+    oc.beginPath(); oc.arc(hd[0], hd[1], 14, 0, Math.PI * 2); oc.stroke();
+
+    [[wl, "#10b981"], [wr, "#3b82f6"]].forEach(function(pair){
+      oc.fillStyle = pair[1];
+      oc.beginPath(); oc.arc(pair[0][0], pair[0][1], 12, 0, Math.PI * 2); oc.fill();
+      oc.strokeStyle = "#fff"; oc.lineWidth = 2; oc.stroke();
+    });
+  }
+
+  function tick(now){
+    if(!S.run) return;
+    if(S.cam){
+      scan(now);
+      ["h", "L", "R"].forEach(function(k){
+        dsp[k].x += (tr[k].x - dsp[k].x) * .45;
+        dsp[k].y += (tr[k].y - dsp[k].y) * .45;
+      });
+      trailL.push({ x: dsp.L.x, y: dsp.L.y }); if(trailL.length > 6) trailL.shift();
+      trailR.push({ x: dsp.R.x, y: dsp.R.y }); if(trailR.length > 6) trailR.shift();
+    }
+    draw();
+
+    var left = Math.max(0, S.end - now), sec = Math.ceil(left / 1000);
+    $("time").textContent = "0:" + (sec < 10 ? "0" : "") + sec;
+    if(left <= 0){ fin(); return; }
+
+    if(S.sub === "fight"){
+      if(!S.done){
+        if(now - S.t0 > S.c.w) miss();
+      }else if(now > S.next){
+        prompt();
+      }
+    }else{
+      if(!S.done){
+        if(now - S.pd.t > 1800){
+          S"b3">Training Drill</button>
     </div>
   </div>
 
